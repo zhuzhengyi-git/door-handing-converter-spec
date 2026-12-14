@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "maintained_by": "Dooream (Zhejiang Jingyi Door Industry Co., Ltd.)",
+  "reference_guide": "https://dooream.com/guides/door-handing-explained/",
+  "multipoint_lock_guide": "https://dooream.com/guides/multipoint-locks-explained/",
+  "pivot_calculator": "https://dooream.com/pivots/#calculator",
+  "rule_summary": {
+    "outward_swing": "US and German DIN 107 letters match (LHR = DIN links, RHR = DIN rechts).",
+    "inward_swing": "US and German DIN 107 letters are opposites (LH = DIN rechts, RH = DIN links).",
+    "shop_drawing_rule": "Always write handing in plain English 'seen from outside' plus a 90-degree plan swing arc with INSIDE and OUTSIDE labelled."
+  },
+  "configurations": [
+    {
+      "id": "single-in-left",
+      "door_type": "single",
+      "swing": "inward",
+      "hinge_side_outside": "left",
+      "us": "LH",
+      "din_107": "DIN rechts (DIN right)",
+      "uk_htm59": "Right hand (read from pull side)",
+      "uk_retail": "Left-handed (read from outside)",
+      "iso_is4043": "5.0 (clockwise closing)",
+      "spec_line": "Single door, opens inwards, hinges on the left seen from outside (US: LH; DIN rechts)."
+    },
+    {
+      "id": "single-in-right",
+      "door_type": "single",
+      "swing": "inward",
+      "hinge_side_outside": "right",
+      "us": "RH",
+      "din_107": "DIN links (DIN left)",
+      "uk_htm59": "Left hand (read from pull side)",
+      "uk_retail": "Right-handed (read from outside)",
+      "iso_is4043": "6.0 (anticlockwise closing)",
+      "spec_line": "Single door, opens inwards, hinges on the right seen from outside (US: RH; DIN links)."
+    },
+    {
+      "id": "single-out-left",
+      "door_type": "single",
+      "swing": "outward",
+      "hinge_side_outside": "left",
+      "us": "LHR",
+      "din_107": "DIN links (DIN left)",
+      "uk_htm59": "Left hand (read from pull side)",
+      "uk_retail": "Left-handed (read from outside)",
+      "iso_is4043": "6.1 (anticlockwise closing)",
+      "spec_line": "Single door, opens outwards, hinges on the left seen from outside (US: LHR; DIN links)."
+    },
+    {
+      "id": "single-out-right",
+      "door_type": "single",
+      "swing": "outward",
+      "hinge_side_outside": "right",
+      "us": "RHR",
+      "din_107": "DIN rechts (DIN right)",
+      "uk_htm59": "Right hand (read from pull side)",
+      "uk_retail": "Right-handed (read from outside)",
+      "iso_is4043": "5.1 (clockwise closing)",
+      "spec_line": "Single door, opens outwards, hinges on the right seen from outside (US: RHR; DIN rechts)."
+    },
+    {
+      "id": "double-in-left",
+      "door_type": "double",
+      "swing": "inward",
+      "active_side_outside": "left",
+      "us": "LHA",
+      "din_107": "DIN rechts Gehfluegel (active left inward)",
+      "uk_htm59": "Symmetrical pair / unequal handed by wider leaf",
+      "uk_retail": "Left active (seen from outside)",
+      "iso_is4043": "5.0 (active leaf)",
+      "spec_line": "Double door, opens inwards; active leaf on the left seen from outside (US: LHA); inactive leaf bolted top and bottom."
+    },
+    {
+      "id": "double-in-right",
+      "door_type": "double",
+      "swing": "inward",
+      "active_side_outside": "right",
+      "us": "RHA",
+      "din_107": "DIN links Gehfluegel (active right inward)",
+      "uk_htm59": "Symmetrical pair / unequal handed by wider leaf",
+      "uk_retail": "Right active (seen from outside)",
+      "iso_is4043": "6.0 (active leaf)",
+      "spec_line": "Double door, opens inwards; active leaf on the right seen from outside (US: RHA); inactive leaf bolted top and bottom."
+    },
+    {
+      "id": "double-out-left",
+      "door_type": "double",
+      "swing": "outward",
+      "active_side_outside": "left",
+      "us": "LHRA",
+      "din_107": "DIN links Gehfluegel (active left outward)",
+      "uk_htm59": "Symmetrical pair / unequal handed by wider leaf",
+      "uk_retail": "Left active (seen from outside)",
+      "iso_is4043": "6.1 (active leaf)",
+      "spec_line": "Double door, opens outwards; active leaf on the left seen from outside (US: LHRA); inactive leaf bolted top and bottom."
+    },
+    {
+      "id": "double-out-right",
+      "door_type": "double",
+      "swing": "outward",
+      "active_side_outside": "right",
+      "us": "RHRA",
+      "din_107": "DIN rechts Gehfluegel (active right outward)",
+      "uk_htm59": "Symmetrical pair / unequal handed by wider leaf",
+      "uk_retail": "Right active (seen from outside)",
+      "iso_is4043": "5.1 (active leaf)",
+      "spec_line": "Double door, opens outwards; active leaf on the right seen from outside (US: RHRA); inactive leaf bolted top and bottom."
+    },
+    {
+      "id": "pivot-in-left",
+      "door_type": "pivot",
+      "swing": "inward",
+      "pivot_axis_outside": "left",
+      "us": "LH (Offset Pivot)",
+      "din_107": "DIN rechts (main leaf inward; narrow tail outward)",
+      "uk_htm59": "Right hand (pull side)",
+      "uk_retail": "Left offset pivot (outside)",
+      "iso_is4043": "5.0 (clockwise closing)",
+      "spec_line": "Offset pivot door, opens inwards, pivot axis towards the left jamb seen from outside; narrow tail swings outwards."
+    },
+    {
+      "id": "pivot-in-right",
+      "door_type": "pivot",
+      "swing": "inward",
+      "pivot_axis_outside": "right",
+      "us": "RH (Offset Pivot)",
+      "din_107": "DIN links (main leaf inward; narrow tail outward)",
+      "uk_htm59": "Left hand (pull side)",
+      "uk_retail": "Right offset pivot (outside)",
+      "iso_is4043": "6.0 (anticlockwise closing)",
+      "spec_line": "Offset pivot door, opens inwards, pivot axis towards the right jamb seen from outside; narrow tail swings outwards."
+    },
+    {
+      "id": "pivot-out-left",
+      "door_type": "pivot",
+      "swing": "outward",
+      "pivot_axis_outside": "left",
+      "us": "LHR (Offset Pivot)",
+      "din_107": "DIN links (main leaf outward; narrow tail inward)",
+      "uk_htm59": "Left hand (pull side)",
+      "uk_retail": "Left offset pivot (outside)",
+      "iso_is4043": "6.1 (anticlockwise closing)",
+      "spec_line": "Offset pivot door, opens outwards, pivot axis towards the left jamb seen from outside; narrow tail swings inwards."
+    },
+    {
+      "id": "pivot-out-right",
+      "door_type": "pivot",
+      "swing": "outward",
+      "pivot_axis_outside": "right",
+      "us": "RHR (Offset Pivot)",
+      "din_107": "DIN rechts (main leaf outward; narrow tail inward)",
+      "uk_htm59": "Right hand (pull side)",
+      "uk_retail": "Right offset pivot (outside)",
+      "iso_is4043": "5.1 (clockwise closing)",
+      "spec_line": "Offset pivot door, opens outwards, pivot axis towards the right jamb seen from outside; narrow tail swings inwards."
+    }
+  ]
+}

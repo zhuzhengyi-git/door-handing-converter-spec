@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Door Handing Visual Converter: US (LH/RH/LHR/RHR) vs DIN 107, UK &amp; ISO | Dooream Open Spec</title>
+  <meta name="description" content="Free interactive SVG plan converter translating single, double and offset pivot door handing across US (LH/RH/LHR/RHR), German DIN 107 (links/rechts), UK HTM 59 and ISO/IS 4043." />
+  <link rel="canonical" href="https://dooream.com/guides/door-handing-explained/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Architectural Door Handing Visual Converter (US / DIN 107 / UK / ISO)",
+    "url": "https://zhuzhengyi-git.github.io/door-handing-converter-spec/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": {
+      "@type": "Organization",
+      "name": "Dooream (Zhejiang Jingyi Door Industry Co., Ltd.)",
+      "url": "https://dooream.com/"
+    },
+    "isBasedOn": "https://dooream.com/guides/door-handing-explained/"
+  }
+  </script>
+  <style>
+    :root { --bg:#faf9f6; --card:#ffffff; --ink:#191817; --muted:#5c5852; --line:#e4e0d8; --accent:#1c3d2e; --accent2:#b28749; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:2rem 1.25rem 3.5rem; }
+    header { border-bottom:1px solid var(--line); padding-bottom:1.25rem; margin-bottom:1.75rem; }
+    .kicker { font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--accent2); font-weight:600; }
+    h1 { margin:.35rem 0 .5rem; font-size:clamp(1.55rem, 3vw, 2.15rem); line-height:1.2; }
+    .sub { color:var(--muted); max-width:72ch; margin:0; font-size:.96rem; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:1.5rem; align-items:start; }
+    @media (max-width:780px){ .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.25rem; }
+    .field { margin-bottom:1rem; }
+    .field label { display:block; font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:.4rem; }
+    .btn-row { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .seg { flex:1; min-width:96px; padding:.58rem .75rem; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; font-weight:600; font-size:.9rem; color:var(--ink); transition:all .15s; }
+    .seg.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .svg-box { background:#f4f2ec; border:1px solid var(--line); border-radius:8px; padding:1rem; text-align:center; }
+    svg { width:100%; max-width:380px; height:auto; display:block; margin:0 auto; }
+    .codes { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; }
+    .code-card { border:1px solid var(--line); border-radius:7px; padding:.75rem .85rem; background:#fcfbf9; }
+    .code-k { font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+    .code-v { font-size:1.05rem; font-weight:700; margin-top:.15rem; color:var(--ink); }
+    .spec-box { margin-top:1rem; padding:.9rem 1rem; background:#f2f6f4; border:1px solid #cfe0d7; border-radius:7px; }
+    .spec-box strong { display:block; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); margin-bottom:.3rem; }
+    .spec-line { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86rem; color:var(--ink); word-break:break-word; }
+    .actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.85rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.55rem .95rem; border-radius:6px; text-decoration:none; font-size:.88rem; font-weight:600; border:1px solid var(--accent); cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-ghost { background:#fff; color:var(--accent); }
+    .warn { margin-top:1rem; font-size:.86rem; color:#6b4f1d; background:#fdf8ec; border:1px solid #eddca8; border-radius:7px; padding:.7rem .9rem; }
+    footer { margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--line); font-size:.86rem; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:.75rem; }
+    footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+    footer a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Open Architectural Specification Tool</div>
+      <h1>Door Handing Visual Converter: US ↔ DIN 107 ↔ UK ↔ ISO</h1>
+      <p class="sub">Select your door type, swing direction and hinge or pivot side <strong>seen from outside</strong>. Generates an unambiguous top-down plan diagram, international hardware codes and a copyable shop-drawing specification line.</p>
+    </header>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="field">
+          <label>1. Door configuration</label>
+          <div class="btn-row" id="grp-type">
+            <button type="button" class="seg active" data-val="single">Single leaf</button>
+            <button type="button" class="seg" data-val="double">Double pair</button>
+            <button type="button" class="seg" data-val="pivot">Offset pivot</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>2. Swing direction (from outside)</label>
+          <div class="btn-row" id="grp-swing">
+            <button type="button" class="seg active" data-val="inward">Opens inwards</button>
+            <button type="button" class="seg" data-val="outward">Opens outwards</button>
+          </div>
+        </div>
+        <div class="field">
+          <label id="side-label">3. Hinge side (seen from outside)</label>
+          <div class="btn-row" id="grp-side">
+            <button type="button" class="seg active" data-val="left">Left</button>
+            <button type="button" class="seg" data-val="right">Right</button>
+          </div>
+        </div>
+
+        <div class="codes">
+          <div class="code-card"><div class="code-k">US / North America</div><div class="code-v" id="out-us">LH</div></div>
+          <div class="code-card"><div class="code-k">German DIN 107</div><div class="code-v" id="out-din">DIN rechts</div></div>
+          <div class="code-card"><div class="code-k">UK (NHS HTM 59 pull side)</div><div class="code-v" id="out-uk">Right hand</div></div>
+          <div class="code-card"><div class="code-k">ISO / IS 4043 rotation</div><div class="code-v" id="out-iso">5.0 (clockwise)</div></div>
+        </div>
+
+        <div class="spec-box">
+          <strong>Copyable architectural schedule line</strong>
+          <div class="spec-line" id="out-spec"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btn-copy">Copy spec line</button>
+            <a class="btn btn-ghost" id="btn-wa" href="https://wa.me/8615658910546" target="_blank" rel="noopener">Confirm CAD handing on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="warn" id="out-note"></div>
+      </div>
+
+      <div class="panel">
+        <div class="svg-box">
+          <svg id="plan-svg" viewBox="0 0 360 320" role="img" aria-label="Top-down architectural door swing diagram"></svg>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin:.85rem 0 0;">
+          Rule of thumb: on <strong>outward-opening</strong> doors, US and German DIN 107 letters match (<code>LHR = DIN links</code>, <code>RHR = DIN rechts</code>). On <strong>inward-opening</strong> doors they are always opposites. Read the full illustrated guide at <a href="https://dooream.com/guides/door-handing-explained/" style="color:var(--accent);font-weight:600;">dooream.com/guides/door-handing-explained/</a>.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <div>Open MIT spec maintained by <a href="https://dooream.com/">Dooream</a> (Wuyi, Zhejiang custom entrance door factory).</div>
+      <div>
+        <a href="https://dooream.com/guides/door-handing-explained/">Full Handing Guide</a> ·
+        <a href="https://dooream.com/guides/multipoint-locks-explained/">Multipoint Locks</a> ·
+        <a href="https://dooream.com/pivots/#calculator">Pivot Weight Calculator</a> ·
+        <a href="https://github.com/zhuzhengyi-git/door-handing-converter-spec">GitHub CSV/JSON</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const state = { type: 'single', swing: 'inward', side: 'left' };
+
+    const DATA = {
+      'single-inward-left':  { us:'LH', din:'DIN rechts (DIN right)', uk:'Right hand (pull side)', iso:'5.0 (clockwise closing)', spec:'D01, single entrance door, opens inwards, hinges on the left seen from outside (US: LH; DIN rechts).', note:'Inward swing flips US vs DIN: you stand outside for US (LH), and inside on the hinge side for DIN 107 (DIN rechts).' },
+      'single-inward-right': { us:'RH', din:'DIN links (DIN left)', uk:'Left hand (pull side)', iso:'6.0 (anticlockwise closing)', spec:'D01, single entrance door, opens inwards, hinges on the right seen from outside (US: RH; DIN links).', note:'Inward swing flips US vs DIN: hinges on the right seen from outside equals US RH and German DIN links.' },
+      'single-outward-left': { us:'LHR', din:'DIN links (DIN left)', uk:'Left hand (pull side)', iso:'6.1 (anticlockwise closing)', spec:'D01, single entrance door, opens outwards, hinges on the left seen from outside (US: LHR; DIN links).', note:'Outward swing aligns US and DIN: both are read from outside where the door opens towards you (LHR = DIN links).' },
+      'single-outward-right':{ us:'RHR', din:'DIN rechts (DIN right)', uk:'Right hand (pull side)', iso:'5.1 (clockwise closing)', spec:'D01, single entrance door, opens outwards, hinges on the right seen from outside (US: RHR; DIN rechts).', note:'Outward swing aligns US and DIN: both read from outside (RHR = DIN rechts).' },
+      'double-inward-left':  { us:'LHA', din:'DIN rechts Gehfluegel', uk:'Symmetrical / unequal by wider leaf', iso:'5.0 (active leaf)', spec:'D01, double entrance door, opens inwards; active leaf on the left seen from outside (US: LHA); inactive leaf bolted top and bottom.', note:'On pairs, always name the daily active leaf seen from outside. Inactive leaf carries concealed top and bottom flush bolts.' },
+      'double-inward-right': { us:'RHA', din:'DIN links Gehfluegel', uk:'Symmetrical / unequal by wider leaf', iso:'6.0 (active leaf)', spec:'D01, double entrance door, opens inwards; active leaf on the right seen from outside (US: RHA); inactive leaf bolted top and bottom.', note:'Most common double entrance configuration worldwide: opens inwards with active leaf on the right seen from outside.' },
+      'double-outward-left': { us:'LHRA', din:'DIN links Gehfluegel', uk:'Symmetrical / unequal by wider leaf', iso:'6.1 (active leaf)', spec:'D01, double entrance door, opens outwards; active leaf on the left seen from outside (US: LHRA); inactive leaf bolted top and bottom.', note:'Outward-opening pair: check porch drip canopy and exterior threshold projection so the active leaf clears outer steps.' },
+      'double-outward-right':{ us:'RHRA', din:'DIN rechts Gehfluegel', uk:'Symmetrical / unequal by wider leaf', iso:'5.1 (active leaf)', spec:'D01, double entrance door, opens outwards; active leaf on the right seen from outside (US: RHRA); inactive leaf bolted top and bottom.', note:'Outward-opening pair with active leaf on the right seen from outside (US: RHRA; German DIN rechts Gehfluegel).' },
+      'pivot-inward-left':   { us:'LH (Offset Pivot)', din:'DIN rechts (pivot inward)', uk:'Right hand (pull side)', iso:'5.0 (clockwise closing)', spec:'D01, offset pivot entrance door, opens inwards, pivot axis towards the left jamb seen from outside; narrow tail swings outwards.', note:'Pivot tail alert: while the main leaf swings INWARDS, the narrow heel between the pivot pin and left jamb swings OUTWARDS. Check sconces and stone reveals.' },
+      'pivot-inward-right':  { us:'RH (Offset Pivot)', din:'DIN links (pivot inward)', uk:'Left hand (pull side)', iso:'6.0 (anticlockwise closing)', spec:'D01, offset pivot entrance door, opens inwards, pivot axis towards the right jamb seen from outside; narrow tail swings outwards.', note:'Pivot tail alert: while the main leaf swings INWARDS, the narrow heel next to the right jamb swings OUTWARDS.' },
+      'pivot-outward-left':  { us:'LHR (Offset Pivot)', din:'DIN links (pivot outward)', uk:'Left hand (pull side)', iso:'6.1 (anticlockwise closing)', spec:'D01, offset pivot entrance door, opens outwards, pivot axis towards the left jamb seen from outside; narrow tail swings inwards.', note:'Pivot tail alert: main leaf swings OUTWARDS while the narrow heel swings INWARDS into the vestibule.' },
+      'pivot-outward-right': { us:'RHR (Offset Pivot)', din:'DIN rechts (pivot outward)', uk:'Right hand (pull side)', iso:'5.1 (clockwise closing)', spec:'D01, offset pivot entrance door, opens outwards, pivot axis towards the right jamb seen from outside; narrow tail swings inwards.', note:'Pivot tail alert: main leaf swings OUTWARDS while the narrow heel swings INWARDS into the vestibule.' }
+    };
+
+    function renderSVG() {
+      const svg = document.getElementById('plan-svg');
+      const wallY = 160;
+      const x1 = 95, x2 = 265, w = x2 - x1;
+      const dir = state.swing === 'inward' ? -1 : 1; // INSIDE is top (y < wallY), OUTSIDE is bottom (y > wallY)
+      let shapes = `
+        <text x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#5c5852" letter-spacing="2">INSIDE (INTERIOR)</text>
+        <text x="180" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#1c3d2e" letter-spacing="2">OUTSIDE (STREET / VIEWPOINT)</text>
+        <rect x="20" y="${wallY-7}" width="${x1-20}" height="14" fill="#3a3733" rx="2"/>
+        <rect x="${x2}" y="${wallY-7}" width="${340-x2}" height="14" fill="#3a3733" rx="2"/>
+        <line x1="${x1}" y1="${wallY}" x2="${x2}" y2="${wallY}" stroke="#b8b1a4" stroke-width="1.5" stroke-dasharray="4 4"/>
+      `;
+
+      if (state.type === 'single') {
+        const hx = state.side === 'left' ? x1 : x2;
+        const lx = state.side === 'left' ? x2 : x1;
+        const len = 115;
+        const tipY = wallY + dir * len;
+        const sweep = (state.side === 'left') ? (dir < 0 ? 0 : 1) : (dir < 0 ? 1 : 0);
+        const arcEndX = hx + (state.side === 'left' ? len : -len);
+        shapes += `
+          <path d="M ${arcEndX} ${wallY} A ${len} ${len} 0 0 ${sweep} ${hx} ${tipY}" fill="none" stroke="#b28749" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="${hx}" y1="${wallY}" x2="${hx}" y2="${tipY}" stroke="#1c3d2e" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="${hx}" cy="${wallY}" r="6" fill="#b28749" stroke="#fff" stroke-width="2"/>
+          <text x="${hx}" y="${wallY + (dir < 0 ? 28 : -18)}" text-anchor="middle" font-size="11" font-weight="600" fill="#6b4f1d">Hinge</text>
+        `;
+      } else if (state.type === 'double') {
+        const mid = (x1 + x2) / 2;
+        const len = (x2 - x1) / 2;
+        const tipY = wallY + dir * len;
+        const actLeft = state.side === 'left';
+        // Left leaf
+        const sweepL = dir < 0 ? 0 : 1;
+        shapes += `
+          <path d="M ${mid} ${wallY} A ${len} ${len} 0 0 ${sweepL} ${x1} ${tipY}" fill="none" stroke="${actLeft ? '#b28749' : '#c7c1b6'}" stroke-width="${actLeft ? 2.2 : 1.5}" stroke-dasharray="5 4"/>
+          <line x1="${x1}" y1="${wallY}" x2="${x1}" y2="${tipY}" stroke="${actLeft ? '#1c3d2e' : '#8a857c'}" stroke-width="${actLeft ? 7 : 5}" stroke-linecap="round"/>
+          <circle cx="${x1}" cy="${wallY}" r="5" fill="${actLeft ? '#b28749' : '#8a857c'}"/>
+        `;
+        // Right leaf
+        const sweepR = dir < 0 ? 1 : 0;
+        shapes += `
+          <path d="M ${mid} ${wallY} A ${len} ${len} 0 0 ${sweepR} ${x2} ${tipY}" fill="none" stroke="${!actLeft ? '#b28749' : '#c7c1b6'}" stroke-width="${!actLeft ? 2.2 : 1.5}" stroke-dasharray="5 4"/>
+          <line x1="${x2}" y1="${wallY}" x2="${x2}" y2="${tipY}" stroke="${!actLeft ? '#1c3d2e' : '#8a857c'}" stroke-width="${!actLeft ? 7 : 5}" stroke-linecap="round"/>
+          <circle cx="${x2}" cy="${wallY}" r="5" fill="${!actLeft ? '#b28749' : '#8a857c'}"/>
+          <text x="${actLeft ? x1+28 : x2-28}" y="${tipY + (dir < 0 ? -10 : 18)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c3d2e">Active</text>
+          <text x="${!actLeft ? x1+28 : x2-28}" y="${tipY + (dir < 0 ? -10 : 18)}" text-anchor="middle" font-size="11" fill="#777">Inactive</text>
+        `;
+      } else {
+        // Offset pivot: pin offset 36px from chosen jamb; main leaf swings in `dir`, tail swings in `-dir`
+        const px = state.side === 'left' ? x1 + 38 : x2 - 38;
+        const tailLen = 38;
+        const mainLen = w - 38;
+        const mainY = wallY + dir * mainLen;
+        const tailY = wallY - dir * tailLen;
+        const sweepMain = (state.side === 'left') ? (dir < 0 ? 0 : 1) : (dir < 0 ? 1 : 0);
+        const sweepTail = sweepMain;
+        const mainStartX = state.side === 'left' ? x2 : x1;
+        const tailStartX = state.side === 'left' ? x1 : x2;
+        shapes += `
+          <path d="M ${mainStartX} ${wallY} A ${mainLen} ${mainLen} 0 0 ${sweepMain} ${px} ${mainY}" fill="none" stroke="#b28749" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M ${tailStartX} ${wallY} A ${tailLen} ${tailLen} 0 0 ${sweepTail} ${px} ${tailY}" fill="none" stroke="#c05621" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="${px}" y1="${tailY}" x2="${px}" y2="${mainY}" stroke="#1c3d2e" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="${px}" cy="${wallY}" r="6.5" fill="#b28749" stroke="#fff" stroke-width="2"/>
+          <text x="${px + (state.side==='left' ? 42 : -42)}" y="${wallY - dir * 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#c05621">Tail sweep</text>
+          <text x="${px + (state.side==='left' ? 48 : -48)}" y="${wallY + dir * 56}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c3d2e">Pivot pin</text>
+        `;
+      }
+      svg.innerHTML = shapes;
+    }
+
+    function update() {
+      const key = `${state.type}-${state.swing}-${state.side}`;
+      const d = DATA[key];
+      document.getElementById('side-label').textContent =
+        state.type === 'double' ? '3. Active leaf side (seen from outside)' :
+        state.type === 'pivot'  ? '3. Pivot axis offset side (seen from outside)' :
+                                  '3. Hinge side (seen from outside)';
+      document.getElementById('out-us').textContent = d.us;
+      document.getElementById('out-din').textContent = d.din;
+      document.getElementById('out-uk').textContent = d.uk;
+      document.getElementById('out-iso').textContent = d.iso;
+      document.getElementById('out-spec').textContent = d.spec;
+      document.getElementById('out-note').textContent = d.note;
+      const msg = `Hi Dooream, please review handing on our entrance door brief: ${d.spec}`;
+      document.getElementById('btn-wa').href = `https://wa.me/8615658910546?text=${encodeURIComponent(msg)}`;
+      renderSVG();
+    }
+
+    function bindGroup(id, prop) {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-val]');
+        if (!btn) return;
+        state[prop] = btn.dataset.val;
+        [...el.querySelectorAll('button')].forEach(b => b.classList.toggle('active', b === btn));
+        update();
+      });
+    }
+
+    bindGroup('grp-type', 'type');
+    bindGroup('grp-swing', 'swing');
+    bindGroup('grp-side', 'side');
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const txt = document.getElementById('out-spec').textContent;
+      navigator.clipboard?.writeText(txt);
+      const b = document.getElementById('btn-copy');
+      b.textContent = 'Copied';
+      setTimeout(() => b.textContent = 'Copy spec line', 1400);
+    });
+    update();
+  </script>
+</body>
+</html>
